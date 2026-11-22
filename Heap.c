@@ -24,7 +24,6 @@ void insertMax()
 
         maxHeap[maxN] = value;
         maxN++;
-
         j = maxN - 1;
 
         while (j > 0)
