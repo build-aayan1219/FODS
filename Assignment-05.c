@@ -4,7 +4,7 @@
 #include <stdlib.h>
 
 struct stack {
-    int value;
+    int value; 
     struct stack *next;
 };
 

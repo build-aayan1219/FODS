@@ -22,7 +22,7 @@ void enqueue(int value) {
     if (last == NULL) {
         last = temp;
     }
-
+ 
     if (first == NULL) {
         first = temp;
     }

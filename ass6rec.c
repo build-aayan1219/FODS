@@ -3,14 +3,14 @@
 #include <string.h>
 #include <limits.h>
 
-struct StudentInfo {
+struct Ass6StudentNode {
     unsigned int rollno;
     char name[50];
-    struct StudentInfo *left;
-    struct StudentInfo *right;
+    struct Ass6StudentNode *left;
+    struct Ass6StudentNode *right;
 };
 
-struct StudentInfo *root = NULL;
+struct Ass6StudentNode *root = NULL;
 
 int validName(char name[]) {
     int i;
@@ -67,9 +67,9 @@ int readChoice(int *choice) {
     return readPositiveNumber(choice,8);
 }
 
-struct StudentInfo *createNode(unsigned int rollno,char name[]) {
-    struct StudentInfo *node;
-    node=(struct StudentInfo *)malloc(sizeof(struct StudentInfo));
+struct Ass6StudentNode *createNode(unsigned int rollno,char name[]) {
+    struct Ass6StudentNode *node;
+    node=(struct Ass6StudentNode *)malloc(sizeof(struct Ass6StudentNode));
     if (node==NULL)
         return NULL;
     node->rollno=rollno;
@@ -79,7 +79,7 @@ struct StudentInfo *createNode(unsigned int rollno,char name[]) {
     return node;
 }
 
-int height(struct StudentInfo *node) {
+int height(struct Ass6StudentNode *node) {
     int leftHeight,rightHeight;
     if (node==NULL)
         return 0;
@@ -90,7 +90,7 @@ int height(struct StudentInfo *node) {
     return rightHeight+1;
 }
 
-int insertAtLevel(struct StudentInfo *node,struct StudentInfo *newNode,int level) {
+int insertAtLevel(struct Ass6StudentNode *node,struct Ass6StudentNode *newNode,int level) {
     if (node==NULL)
         return 0;
     if (level==1) {
@@ -110,7 +110,7 @@ int insertAtLevel(struct StudentInfo *node,struct StudentInfo *newNode,int level
 }
 
 void addNode(unsigned int rollno,char name[]) {
-    struct StudentInfo *newNode;
+    struct Ass6StudentNode *newNode;
     int h,level;
     newNode=createNode(rollno,name);
     if (newNode==NULL)
@@ -126,8 +126,8 @@ void addNode(unsigned int rollno,char name[]) {
     insertAtLevel(root,newNode,h+1);
 }
 
-struct StudentInfo *searchNode(struct StudentInfo *node,unsigned int rollno) {
-    struct StudentInfo *found;
+struct Ass6StudentNode *searchNode(struct Ass6StudentNode *node,unsigned int rollno) {
+    struct Ass6StudentNode *found;
     if (node==NULL)
         return NULL;
     if (node->rollno==rollno)
@@ -138,7 +138,7 @@ struct StudentInfo *searchNode(struct StudentInfo *node,unsigned int rollno) {
     return searchNode(node->right,rollno);
 }
 
-void displayLevel(struct StudentInfo *node,int level) {
+void displayLevel(struct Ass6StudentNode *node,int level) {
     if (node==NULL)
         return;
     if (level==1) {
@@ -160,7 +160,7 @@ void display() {
         displayLevel(root,level);
 }
 
-void preorder(struct StudentInfo *node) {
+void preorder(struct Ass6StudentNode *node) {
     if (node!=NULL) {
         printf("Roll No: %u Name: %s\n",node->rollno,node->name);
         preorder(node->left);
@@ -168,7 +168,7 @@ void preorder(struct StudentInfo *node) {
     }
 }
 
-void inorder(struct StudentInfo *node) {
+void inorder(struct Ass6StudentNode *node) {
     if (node!=NULL) {
         inorder(node->left);
         printf("Roll No: %u Name: %s\n",node->rollno,node->name);
@@ -176,7 +176,7 @@ void inorder(struct StudentInfo *node) {
     }
 }
 
-void postorder(struct StudentInfo *node) {
+void postorder(struct Ass6StudentNode *node) {
     if (node!=NULL) {
         postorder(node->left);
         postorder(node->right);
@@ -184,25 +184,24 @@ void postorder(struct StudentInfo *node) {
     }
 }
 
-void findLastNode(struct StudentInfo *node,struct StudentInfo **last,struct StudentInfo **parent,int depth,int *maxDepth) {
+void findLastNode(struct Ass6StudentNode *node,struct Ass6StudentNode *nodeParent,struct Ass6StudentNode **last,struct Ass6StudentNode **parent,int depth,int *maxDepth) {
     if (node==NULL)
         return;
     if (depth>=*maxDepth) {
         *maxDepth=depth;
         *last=node;
+        *parent=nodeParent;
     }
     if (node->left!=NULL) {
-        *parent=node;
-        findLastNode(node->left,last,parent,depth+1,maxDepth);
+        findLastNode(node->left,node,last,parent,depth+1,maxDepth);
     }
     if (node->right!=NULL) {
-        *parent=node;
-        findLastNode(node->right,last,parent,depth+1,maxDepth);
+        findLastNode(node->right,node,last,parent,depth+1,maxDepth);
     }
 }
 
 void deleteNode(unsigned int rollno) {
-    struct StudentInfo *found,*last,*parent;
+    struct Ass6StudentNode *found,*last,*parent;
     int maxDepth;
     if (root==NULL) {
         printf("Tree is empty\n");
@@ -222,7 +221,7 @@ void deleteNode(unsigned int rollno) {
     last=NULL;
     parent=NULL;
     maxDepth=0;
-    findLastNode(root,&last,&parent,1,&maxDepth);
+    findLastNode(root,NULL,&last,&parent,1,&maxDepth);
     found->rollno=last->rollno;
     strcpy(found->name,last->name);
     if (parent->right==last)
@@ -234,7 +233,7 @@ void deleteNode(unsigned int rollno) {
 }
 
 void update(unsigned int rollno,char name[]) {
-    struct StudentInfo *node;
+    struct Ass6StudentNode *node;
     node=searchNode(root,rollno);
     if (node==NULL) {
         printf("Roll number not found\n");

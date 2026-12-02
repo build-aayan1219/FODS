@@ -50,10 +50,12 @@ int inputInteger(char *message, int *value) {
 }
 
 int hashFunction(int key) {
-    if(key % 5 == 0) {
-        return 9;
-    }
+    if (key == 1) return 8;
+    if (key == 2) return 9;
+    if (key == 8) return 1;
+    if (key == 9) return 2;
     return ((key % SIZE) + SIZE) % SIZE;
+    
 }
 
 struct Node *findNode(int key) {
@@ -68,14 +70,13 @@ struct Node *findNode(int key) {
 
 void insert(int key, int value) {
     int index = hashFunction(key);
-    struct Node *newNode;
+    struct Node *newNode = malloc(sizeof(struct Node));
 
     if (findNode(key) != NULL) {
         printf("Key already exists. Duplicate keys are not allowed.\n");
         return;
     }
 
-    newNode = malloc(sizeof(struct Node));
     if (newNode == NULL) {
         printf("Memory allocation failed.\n");
         return;
@@ -120,45 +121,25 @@ void deleteKey(int key) {
 }
 
 void update(int oldKey, int newKey, int newValue) {
-    int oldIndex, newIndex;
-    struct Node *temp, *prev = NULL;
+    struct Node *temp = findNode(oldKey);
 
-    oldIndex = hashFunction(oldKey);
-    temp = hashTable[oldIndex];
-
-    while (temp != NULL && temp->key != oldKey) {
-        prev = temp;
-        temp = temp->next;
-    }
-
-    if (temp == NULL) {
-        printf("Key not found. Update failed.\n");
+    if(temp == NULL) {
+        printf("Key not found");
         return;
     }
 
-    if (oldKey != newKey && findNode(newKey) != NULL) {
-        printf("New key already exists. Update failed.\n");
-        return;
-    }
-
-    if (oldKey == newKey) {
+    if(oldKey == newKey) {
         temp->value = newValue;
-        printf("Value updated successfully.\n");
         return;
     }
 
-    if (prev == NULL)
-        hashTable[oldIndex] = temp->next;
-    else
-        prev->next = temp->next;
+    if(findNode(newKey) != NULL) {
+        printf("Duplicate key");
+        return;
+    }
 
-    newIndex = hashFunction(newKey);
-    temp->key = newKey;
-    temp->value = newValue;
-    temp->next = hashTable[newIndex];
-    hashTable[newIndex] = temp;
-
-    printf("Key and value updated successfully.\n");
+    deleteKey(oldKey);
+    insert(newKey, newValue);
 }
 
 void display() {

@@ -200,11 +200,11 @@ void quickSort(int low, int high)                       //	Pivot and partition
         //i used "i" pointer which moves to right and shifts higher numbers to right and "j" pointer moves from left to right shifts lower numbers to left
         while (i < j)                      
         {
-            while (arr[i] <= pivot && i < high)             // Move i until an element greater than pivot is found
-                i++;
+            while(arr[i] <= pivot && i < high)             // Move i until an element greater than pivot is found
+                i++; 
 
             while (arr[j] > pivot)                  // Move j until an element smaller than or equal to pivot is found
-                j--;
+                j--; 
 
             if (i < j)                                  // Swap elements if pointers have not crossed
             {
