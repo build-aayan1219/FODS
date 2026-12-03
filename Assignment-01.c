@@ -16,7 +16,6 @@ void clear_buffer() {
 
 void input_name(char name[]) {
     fgets(name, 50, stdin);
-
     int i = 0;
     while (name[i] != '\0') {
         if (name[i] == '\n') {
